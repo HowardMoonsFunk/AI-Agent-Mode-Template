@@ -1,0 +1,67 @@
+[
+    // Agent mode workflow shortcuts
+    {
+        "key": "ctrl+shift+r",
+        "command": "search.action.refreshSearchResults",
+        "when": "searchViewletFocus"
+    },
+    {
+        "key": "ctrl+alt+c",
+        "command": "github.copilot.generate",
+        "when": "editorTextFocus"
+    },
+    {
+        "key": "ctrl+alt+m",
+        "command": "continue.quickEdit",
+        "when": "editorTextFocus"
+    },
+    // Quick access to your agent mode files
+    {
+        "key": "ctrl+shift+p",
+        "command": "workbench.action.quickOpen",
+        "args": "prime.md"
+    },
+    {
+        "key": "ctrl+shift+n",
+        "command": "workbench.action.quickOpen", 
+        "args": "notes.md"
+    },
+    {
+        "key": "ctrl+shift+s",
+        "command": "workbench.action.quickOpen",
+        "args": "sessions.md"
+    },
+    // Environment checker shortcut
+    {
+        "key": "ctrl+shift+e",
+        "command": "workbench.action.tasks.runTask",
+        "args": "Check Environment"
+    },
+    // Git shortcuts for your workflow
+    {
+        "key": "ctrl+shift+g a",
+        "command": "git.stage"
+    },
+    {
+        "key": "ctrl+shift+g c",
+        "command": "git.commit"
+    },
+    {
+        "key": "ctrl+shift+g p",
+        "command": "git.push"
+    },
+    // Context reset trigger (refresh workspace)
+    {
+        "key": "ctrl+alt+r",
+        "command": "workbench.action.reloadWindow"
+    },
+    // Toggle between different AI assistants
+    {
+        "key": "ctrl+alt+1",
+        "command": "github.copilot.toggle"
+    },
+    {
+        "key": "ctrl+alt+2", 
+        "command": "continue.continueGUIView.focus"
+    }
+]

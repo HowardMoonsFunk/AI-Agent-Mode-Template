@@ -1,0 +1,110 @@
+{
+    // Editor and formatting settings
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.formatOnSave": true,
+    "editor.largeFileOptimizations": false,
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": false,
+    
+    // Terminal settings for your PowerShell environment
+    "terminal.integrated.gpuAcceleration": "on",
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "icon": "terminal-powershell"
+        }
+    },
+    
+    // Language-specific model preferences based on your research
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": "explicit"
+        }
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.tabSize": 2
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.tabSize": 2
+    },
+    "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features",
+        "editor.tabSize": 2
+    },
+    "[markdown]": {
+        "editor.wordWrap": "on",
+        "editor.defaultFormatter": "vscode.markdown-language-features",
+        "editor.quickSuggestions": {
+            "comments": "off",
+            "strings": "off",
+            "other": "off"
+        }
+    },
+    "[powershell]": {
+        "editor.defaultFormatter": "ms-vscode.powershell",
+        "editor.tabSize": 4
+    },
+    
+    // GitHub Copilot settings for your multi-model approach
+    "github.copilot.enable": {
+        "*": true,
+        "yaml": false,
+        "plaintext": false,
+        "markdown": true
+    },
+    "github.copilot.advanced": {
+        "length": 500,
+        "temperature": 0.1
+    },
+    
+    // Git settings for your agent mode files (prime.md, notes.md, sessions.md)
+    "git.enableSmartCommit": true,
+    "git.autofetch": true,
+    "git.confirmSync": false,
+    "git.autoStash": true,
+    
+    // File associations for your agent mode workflow
+    "files.associations": {
+        "prime.md": "markdown",
+        "notes.md": "markdown",
+        "sessions.md": "markdown",
+        "*.instructions.md": "markdown"
+    },
+    
+    // Search settings for better context retrieval
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/bower_components": true,
+        "**/*.code-search": true,
+        "**/venv": true,
+        "**/__pycache__": true,
+        "**/memory/*.db": true,
+        "**/memory/*.json": false
+    },
+    
+    // Explorer settings for your scaffolding structure
+    "explorer.sortOrder": "type",
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.patterns": {
+        "prime.md": "notes.md, sessions.md",
+        "requirements.txt": "environment.yml, Pipfile",
+        "package.json": "package-lock.json, yarn.lock"
+    },
+    
+    // Continue.dev settings for local models (Qwen, DeepSeek, Llama)
+    "continue.enableTabAutocomplete": true,
+    "continue.telemetryEnabled": false,
+    
+    // Performance settings for large context handling
+    "workbench.editor.limit.enabled": true,
+    "workbench.editor.limit.value": 10,
+    "workbench.editor.limit.perEditorGroup": true,
+    
+    // Auto-save for your evolving notes
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 5000
+}

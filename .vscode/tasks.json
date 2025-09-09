@@ -1,0 +1,196 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Check Environment",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/Voice-Cloning-Studio-Clone/env-checker.ps1"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Run environment checker to detect and install missing tools"
+        },
+        {
+            "label": "Auto-Install Environment",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-Command", 
+                "& '${workspaceFolder}/Voice-Cloning-Studio-Clone/env-checker.ps1' -AutoInstall"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            },
+            "problemMatcher": [],
+            "detail": "Automatically install all missing environment tools"
+        },
+        {
+            "label": "Summarize Notes",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "Write-Host 'Summarizing project notes...'; Get-Content '${workspaceFolder}/notes.md' | Select-Object -Last 20"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Display recent notes for context refresh"
+        },
+        {
+            "label": "Update Sessions Log",
+            "type": "shell", 
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "$timestamp = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'; Add-Content -Path '${workspaceFolder}/sessions.md' -Value \"`n- [$timestamp] Session started in VS Code\""
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": false,
+                "reveal": "silent",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Log session start time to sessions.md"
+        },
+        {
+            "label": "Reset Context",
+            "type": "shell",
+            "command": "powershell", 
+            "args": [
+                "-Command",
+                "Write-Host 'Context Reset Triggered'; Write-Host 'Prime Principles:'; Get-Content '${workspaceFolder}/prime.md' 2>$null || Write-Host 'prime.md not found'; Write-Host '`nRecent Notes:'; Get-Content '${workspaceFolder}/notes.md' 2>$null | Select-Object -Last 10 || Write-Host 'notes.md not found'"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": [],
+            "detail": "Display prime.md and recent notes for context reset"
+        },
+        {
+            "label": "Setup Agent Mode Files",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "Write-Host 'Checking agent mode files...'; $created = @(); if (!(Test-Path 'prime.md')) { Write-Host 'Creating prime.md...'; $created += 'prime.md' }; if (!(Test-Path 'notes.md')) { Write-Host 'Creating notes.md...'; $created += 'notes.md' }; if (!(Test-Path 'sessions.md')) { Write-Host 'Creating sessions.md...'; $created += 'sessions.md' }; if ($created.Count -eq 0) { Write-Host 'All agent mode files already exist!' } else { Write-Host \"Created files: $($created -join ', ')\" }"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Check and report status of agent mode files"
+        },
+        {
+            "label": "Auto-Load Context",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "Write-Host '=== AGENT MODE CONTEXT LOAD ===' -ForegroundColor Cyan; Write-Host '\\nPrime Principles:' -ForegroundColor Yellow; if (Test-Path 'prime.md') { Get-Content 'prime.md' | Select-Object -First 20 } else { Write-Host 'prime.md not found' -ForegroundColor Red }; Write-Host '\\n=== RECENT NOTES ===' -ForegroundColor Yellow; if (Test-Path 'notes.md') { Get-Content 'notes.md' | Select-Object -Last 10 } else { Write-Host 'notes.md not found' -ForegroundColor Red }; Write-Host '\\n=== LAST SESSION ===' -ForegroundColor Yellow; if (Test-Path 'sessions.md') { Get-Content 'sessions.md' | Select-Object -Last 5 } else { Write-Host 'sessions.md not found' -ForegroundColor Red }"
+            ],
+            "group": "build",
+            "runOptions": {
+                "runOn": "folderOpen"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": [],
+            "detail": "Auto-load context on workspace open (runs automatically)"
+        },
+        {
+            "label": "Initialize RAG System",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "memory/setup_rag.py"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            },
+            "problemMatcher": [],
+            "detail": "Initialize vector database for local AI models"
+        },
+        {
+            "label": "Test RAG Query",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "memory/setup_rag.py",
+                "test"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": [],
+            "detail": "Test RAG system with sample query"
+        },
+        {
+            "label": "Install RAG Dependencies",
+            "type": "shell",
+            "command": "pip",
+            "args": [
+                "install",
+                "-r",
+                "memory/requirements.txt"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "dedicated"
+            },
+            "problemMatcher": [],
+            "detail": "Install Python dependencies for RAG system"
+        }
+    ]
+}

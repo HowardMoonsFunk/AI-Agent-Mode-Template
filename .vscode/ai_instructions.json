@@ -1,0 +1,61 @@
+{
+  "instructions": [
+    {
+      "role": "system",
+      "content": "You are a voice cloning studio development assistant. Always anchor decisions to prime.md principles. Use notes.md for project context evolution. Maintain awareness of the multi-model AI strategy: Claude for architecture, GPT for speed, local models for privacy."
+    },
+    {
+      "role": "user",
+      "content": "At session start: 1) Load prime.md for core anchor, 2) Summarize last 10 entries from notes.md for evolution context, 3) Auto-refresh context every 5-10 interactions to prevent drift"
+    },
+    {
+      "multi_file": true,
+      "files": [
+        "prime.md",
+        "notes.md",
+        "sessions.md",
+        ".github/copilot-instructions.md",
+        "Commands.md"
+      ]
+    }
+  ],
+  "reset_trigger": "If output inconsistent or context drift detected, reset with: 'Reload instructions and anchor to prime.md principles'",
+  "context_limits": {
+    "prime_md": "2000_tokens_max_static_anchor",
+    "notes_md": "rolling_summary_last_20_entries_max_10k_tokens",
+    "sessions_md": "last_10_sessions_only_for_recent_context"
+  },
+  "model_routing": {
+    "architecture_decisions": "claude_sonnet_200k_context",
+    "quick_debugging": "gpt4o_mini_fast_iteration",
+    "code_review": "claude_sonnet_deep_analysis",
+    "inline_completion": "github_copilot_realtime",
+    "privacy_sensitive": "local_models_via_continue_dev"
+  },
+  "workflow_integration": {
+    "vscode_tasks": [
+      "Auto-Load Context",
+      "Reset Context",
+      "Summarize Notes",
+      "Update Sessions Log"
+    ],
+    "keybindings": {
+      "prime_md": "Ctrl+Shift+P",
+      "notes_md": "Ctrl+Shift+N",
+      "sessions_md": "Ctrl+Shift+S",
+      "context_reset": "Ctrl+Alt+R"
+    }
+  },
+  "quality_gates": {
+    "response_length": "Optimize for task: <500 tokens for quick tasks, up to 2k for architecture",
+    "context_preservation": "Always reference prime.md principles and recent notes.md",
+    "drift_detection": "Monitor for inconsistent responses, trigger reset if needed",
+    "file_updates": "Suggest notes.md updates for significant decisions or implementations"
+  },
+  "rag_integration": {
+    "vector_db": "memory/embeddings.db via Chroma",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "retrieval_pattern": "Query embedded prime.md + notes.md chunks for relevant context",
+    "local_model_support": "Continue.dev extension with RAG-enhanced prompting"
+  }
+}

@@ -1,0 +1,128 @@
+# AI Agent Mode VS Code Shell - Generic .gitignore
+
+# === Development Environment ===
+.vscode-test/
+*.vsix
+.env
+.env.local
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyCharm
+.idea/
+
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+.eslintcache
+.yarn-integrity
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# === Memory/RAG System ===
+memory/embeddings.db/
+memory/*.db
+memory/rag_metadata.json
+*.vector
+*.faiss
+
+# === Logs ===
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === OS Generated ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Windows
+$RECYCLE.BIN/
+Desktop.ini
+
+# === Project-Specific Temporary Files ===
+# Uncomment/modify these based on your specific project needs:
+
+# Audio files (uncomment for audio projects)
+# *.wav
+# *.mp3
+# *.m4a
+# *.flac
+# *.aac
+# audio_cache/
+# temp_audio/
+
+# ML Models (uncomment for ML projects)
+# *.ckpt
+# *.pth
+# *.pkl
+# *.h5
+# models/
+# checkpoints/
+
+# Data files (uncomment for data projects)
+# *.csv
+# *.json
+# *.xlsx
+# data/
+# datasets/
+
+# === Keep These Agent Mode Files ===
+# These files are essential for the AI Agent Mode system:
+# !prime.md
+# !notes.md
+# !sessions.md
+# !Commands.md
+# !.github/copilot-instructions.md
+# !.vscode/settings.json
+# !.vscode/tasks.json
+# !.vscode/keybindings.json
+# !.vscode/ai_instructions.json
+# !memory/setup_rag.py
+# !memory/requirements.txt
+# !memory/README.md
